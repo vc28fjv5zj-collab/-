@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート中九州</title>
+<meta name="description" content="サポート中九州は、九州の真ん中で暮らす皆さまの毎日に寄り添い、安心できる暮らしをお手伝いします。">
+<style>
+  :root{
+    --green:#2f7d5b;
+    --green-dark:#1f5a40;
+    --green-pale:#eaf4ee;
+    --sun:#f0a640;
+    --sun-pale:#fff4e3;
+    --ink:#23302a;
+    --muted:#5d6b64;
+    --line:#dfe7e2;
+    --bg:#fbfcfa;
+    --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    margin:0;color:var(--ink);background:var(--bg);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+    line-height:1.85;letter-spacing:.03em;font-size:16px;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:var(--green-dark)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.2rem;letter-spacing:.08em}
+  .logo-mark{width:36px;height:36px}
+  .menu{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .menu a{text-decoration:none;color:var(--ink);font-size:.95rem}
+  .menu a:hover{color:var(--green)}
+  .menu .cta{background:var(--green);color:#fff;padding:8px 18px;border-radius:999px}
+  .menu .cta:hover{background:var(--green-dark);color:#fff}
+  .toggle{display:none;background:none;border:0;padding:8px;cursor:pointer}
+  .toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.2s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f3f9f5 0%,#fff8ec 100%)}
+  .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:88px 20px 120px}
+  .eyebrow{display:inline-block;background:var(--sun-pale);color:#a5620c;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,3.8vw,2.8rem);line-height:1.4;margin:0 0 20px;letter-spacing:.06em}
+  .nw{display:inline-block}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{color:var(--muted);margin:0 0 32px;font-size:1.05rem}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:999px;transition:.2s}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(47,125,91,.25)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--green-dark);border:2px solid var(--green)}
+  .btn-ghost:hover{background:var(--green-pale)}
+  .hero-art{width:100%;max-width:440px;justify-self:center}
+  .hero-hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0}
+  .sec-head{text-align:center;margin-bottom:48px}
+  .sec-head .en{display:block;color:var(--sun);font-weight:700;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 0;letter-spacing:.08em}
+  .sec-head p{color:var(--muted);margin:14px auto 0;max-width:640px}
+  .alt{background:#fff}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .about h3{font-size:1.45rem;line-height:1.6;margin:0 0 18px}
+  .about p{margin:0 0 14px}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .value{background:var(--green-pale);border-radius:12px;padding:16px 10px;text-align:center}
+  .value b{display:block;font-size:1.6rem;color:var(--green);line-height:1.2}
+  .value span{font-size:.85rem;color:var(--muted)}
+  .about-photo{aspect-ratio:4/3;border-radius:var(--radius);background:linear-gradient(135deg,#cfe7d9,#fde6c0);display:grid;place-items:center;color:var(--green-dark);font-size:.9rem;text-align:center;padding:20px}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 26px;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,90,64,.08)}
+  .card .icon{width:56px;height:56px;border-radius:14px;background:var(--green-pale);display:grid;place-items:center;margin-bottom:18px}
+  .card .icon svg{width:30px;height:30px}
+  .card h3{margin:0 0 10px;font-size:1.15rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card ul{margin:14px 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step;list-style:none;margin:0;padding:0}
+  .flow li{position:relative;background:#fff;border-radius:var(--radius);padding:30px 20px 24px;text-align:center;border:1px solid var(--line)}
+  .flow li::before{counter-increment:step;content:"STEP " counter(step);display:inline-block;background:var(--sun);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.1em;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+  .flow li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:0;height:0;border:8px solid transparent;border-left-color:var(--green);transform:translateY(-50%)}
+  .flow h3{margin:0 0 8px;font-size:1.05rem}
+  .flow p{margin:0;font-size:.9rem;color:var(--muted)}
+
+  /* news */
+  .news{list-style:none;margin:0 auto;padding:0;max-width:820px;border-top:1px solid var(--line)}
+  .news li{display:flex;gap:18px;align-items:baseline;padding:18px 6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .news time{color:var(--muted);font-size:.9rem;min-width:96px}
+  .tag{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--green-pale);color:var(--green-dark)}
+  .tag.event{background:var(--sun-pale);color:#a5620c}
+
+  /* faq */
+  .faq{max-width:820px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 22px}
+  summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:700;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q";color:var(--green);margin-right:12px;font-size:1.1rem}
+  summary::after{content:"+";position:absolute;right:0;top:14px;font-size:1.4rem;color:var(--green)}
+  details[open] summary::after{content:"−"}
+  details p{margin:0;padding:0 0 18px 28px;color:var(--muted)}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .contact-box{background:#fff;border-radius:var(--radius);padding:36px;border:1px solid var(--line)}
+  .contact-box h3{margin:0 0 6px;font-size:1.1rem}
+  .tel{display:block;font-size:2rem;font-weight:700;color:var(--green-dark);text-decoration:none;letter-spacing:.06em;margin:8px 0 4px}
+  .small{font-size:.88rem;color:var(--muted)}
+  dl.info{display:grid;grid-template-columns:7em 1fr;gap:10px 14px;margin:0}
+  dl.info dt{font-weight:700;color:var(--green-dark)}
+  dl.info dd{margin:0}
+  .map{margin-top:20px;aspect-ratio:16/9;border-radius:12px;background:var(--green-pale);display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+
+  /* footer */
+  footer{background:var(--green-dark);color:#d9ebe1;padding:44px 0 28px;font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  footer .logo{color:#fff}
+  footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wrap}
+  footer a{color:#d9ebe1;text-decoration:none}
+  footer a:hover{color:#fff}
+  .copy{text-align:center;margin-top:28px;font-size:.8rem;opacity:.75}
+
+  .pagetop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:1.2rem;box-shadow:0 6px 16px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:.3s}
+  .pagetop.show{opacity:1;pointer-events:auto}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .toggle{display:block}
+    .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);display:none}
+    .menu.open{display:flex}
+    .menu li{border-top:1px solid var(--line)}
+    .menu a{display:block;padding:14px 24px}
+    .menu .cta{border-radius:0}
+    .hero-inner{grid-template-columns:1fr;padding:56px 20px 110px;text-align:center}
+    .btns{justify-content:center}
+    .hero-art{max-width:300px;grid-row:1}
+    .about,.contact{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .flow li::after{display:none}
+    section{padding:64px 0}
+  }
+  @media (max-width:480px){
+    .flow{grid-template-columns:1fr}
+    .values{grid-template-columns:1fr 1fr 1fr}
+    .contact-box{padding:26px 20px}
+    .value b{font-size:1.15rem}
+    dl.info{grid-template-columns:1fr}
+    dl.info dd{margin-bottom:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="サポート中九州 トップへ">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#2f7d5b"/>
+        <circle cx="27" cy="13" r="5" fill="#f0a640"/>
+        <path d="M4 29 L14 18 L20 24 L26 19 L36 29 Z" fill="#fff"/>
+      </svg>
+      サポート中九州
+    </a>
+    <button class="toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">私たちについて</a></li>
+      <li><a href="#service">サポート内容</a></li>
+      <li><a href="#flow">ご利用の流れ</a></li>
+      <li><a href="#news">お知らせ</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#contact" class="cta">お問い合わせ</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">九州のまんなかから</span>
+        <h1><span class="nw">あなたの「困った」に、</span><br><span class="nw"><em>いちばん近く</em>で</span><span class="nw">寄り添う。</span></h1>
+        <p>サポート中九州は、地域で暮らす一人ひとりの毎日を支えるサポート事業所です。<br>小さなことでも、まずはお気軽にご相談ください。</p>
+        <div class="btns">
+          <a href="#contact" class="btn btn-primary">無料で相談する</a>
+          <a href="#service" class="btn btn-ghost">サポート内容を見る</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="200" cy="170" r="150" fill="#eaf4ee"/>
+        <circle cx="300" cy="80" r="34" fill="#f0a640"/>
+        <path d="M40 250 Q110 140 170 200 Q220 120 290 180 Q330 150 370 250 Z" fill="#8fc6a6"/>
+        <path d="M30 260 Q120 190 200 240 Q280 200 380 260 L380 300 L30 300 Z" fill="#2f7d5b"/>
+        <!-- house -->
+        <rect x="160" y="196" width="80" height="58" rx="4" fill="#fff"/>
+        <path d="M150 200 L200 160 L250 200 Z" fill="#f0a640"/>
+        <rect x="190" y="222" width="20" height="32" rx="3" fill="#2f7d5b"/>
+        <rect x="170" y="210" width="14" height="14" rx="2" fill="#cfe7d9"/>
+        <rect x="216" y="210" width="14" height="14" rx="2" fill="#cfe7d9"/>
+        <!-- heart -->
+        <path d="M200 120 C188 104 164 112 172 132 C178 146 200 158 200 158 C200 158 222 146 228 132 C236 112 212 104 200 120 Z" fill="#e8735a" opacity=".9"/>
+      </svg>
+    </div>
+    <svg class="hero-hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 Q240 10 480 55 T960 50 T1440 40 L1440 110 L0 110 Z" fill="#fbfcfa"/>
+    </svg>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">About us</span><h2>私たちについて</h2></div>
+      <div class="about">
+        <div>
+          <h3>「ひとりで抱えない」暮らしを、<br>地域のみんなでつくる。</h3>
+          <p>サポート中九州は、熊本・大分・宮崎にまたがる九州の中央エリアを中心に活動しています。</p>
+          <p>暮らしの中のちょっとした困りごとから、将来への不安まで。経験豊富なスタッフが一人ひとりのお話をていねいに伺い、その方らしい毎日を一緒に考えます。</p>
+          <div class="values">
+            <div class="value"><b>寄り添う</b><span>まず話を聴く</span></div>
+            <div class="value"><b>つなぐ</b><span>地域・専門職と</span></div>
+            <div class="value"><b>支える</b><span>ずっと続けて</span></div>
+          </div>
+        </div>
+        <div class="about-photo">ここに事業所やスタッフの写真が入ります</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">Service</span><h2>サポート内容</h2><p>ご本人・ご家族の状況に合わせて、必要なサポートを組み合わせてご提供します。</p></div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+          <h3>暮らしのサポート</h3>
+          <p>毎日の生活を安心して送れるよう、身の回りのことや住まいのことをお手伝いします。</p>
+          <ul><li>日常生活の相談・支援</li><li>住まい探しのお手伝い</li><li>見守り・定期訪問</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
+          <h3>しごとのサポート</h3>
+          <p>「働きたい」「続けたい」という想いを応援。準備から職場定着まで伴走します。</p>
+          <ul><li>就労に向けた相談</li><li>職場見学・実習の調整</li><li>働き始めてからのフォロー</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg></div>
+          <h3>ご家族・地域のサポート</h3>
+          <p>ご家族の負担や悩みにも寄り添います。行政や医療機関などと連携し、地域で支える体制をつくります。</p>
+          <ul><li>ご家族からの相談</li><li>関係機関との連絡・調整</li><li>地域交流イベントの開催</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">Flow</span><h2>ご利用の流れ</h2></div>
+      <ol class="flow">
+        <li><h3>お問い合わせ</h3><p>お電話またはメールでお気軽にご連絡ください。</p></li>
+        <li><h3>ご相談・面談</h3><p>スタッフがお話を伺います。ご自宅への訪問も可能です。</p></li>
+        <li><h3>プランのご提案</h3><p>ご希望に合わせて、サポートの内容をご提案します。</p></li>
+        <li><h3>サポート開始</h3><p>ご納得いただいてからスタート。定期的に見直します。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">News</span><h2>お知らせ</h2></div>
+      <ul class="news">
+        <li><time datetime="2026-12-01">2026.12.01</time><span class="tag">お知らせ</span><span>年末年始の営業日についてのご案内</span></li>
+        <li><time datetime="2026-11-15">2026.11.15</time><span class="tag event">イベント</span><span>地域交流会「みんなでつくる冬のつどい」を開催します</span></li>
+        <li><time datetime="2026-10-01">2026.10.01</time><span class="tag">お知らせ</span><span>ホームページを開設しました</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">FAQ</span><h2>よくある質問</h2></div>
+      <div class="faq">
+        <details><summary>相談だけでも大丈夫ですか？</summary><p>はい、もちろんです。ご相談は無料です。「何を相談したらいいかわからない」という段階でもお気軽にご連絡ください。</p></details>
+        <details><summary>家族が代わりに相談してもいいですか？</summary><p>はい。ご家族やご支援者の方からのご相談も承っています。</p></details>
+        <details><summary>対応しているエリアはどこですか？</summary><p>九州の中央エリアを中心に対応しています。詳しいエリアはお問い合わせの際にご確認ください。</p></details>
+        <details><summary>費用はかかりますか？</summary><p>サポートの内容によって異なります。面談の際にわかりやすくご説明し、ご納得いただいてから開始します。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="en">Contact</span><h2>お問い合わせ・アクセス</h2><p>ご相談・ご質問など、お気軽にお問い合わせください。</p></div>
+      <div class="contact">
+        <div class="contact-box">
+          <h3>お電話でのお問い合わせ</h3>
+          <a class="tel" href="tel:000-000-0000">000-000-0000</a>
+          <p class="small">受付時間 平日 9:00〜18:00（土日祝・年末年始を除く）</p>
+          <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+          <h3>メールでのお問い合わせ</h3>
+          <p><a href="mailto:info@example.com">info@example.com</a></p>
+          <p class="small">2営業日以内にご返信いたします。</p>
+        </div>
+        <div class="contact-box">
+          <dl class="info">
+            <dt>名称</dt><dd>サポート中九州</dd>
+            <dt>所在地</dt><dd>〒000-0000<br>（住所をここに記入）</dd>
+            <dt>営業時間</dt><dd>平日 9:00〜18:00</dd>
+            <dt>対応エリア</dt><dd>九州中央エリア</dd>
+          </dl>
+          <div class="map">ここに地図（Googleマップ等）を埋め込みます</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="logo">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="27" cy="13" r="5" fill="#f0a640"/><path d="M4 29 L14 18 L20 24 L26 19 L36 29 Z" fill="#2f7d5b"/></svg>
+        サポート中九州
+      </a>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#service">サポート内容</a></li>
+        <li><a href="#flow">ご利用の流れ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 サポート中九州</p>
+  </div>
+</footer>
+
+<a href="#top" class="pagetop" aria-label="ページの先頭へ">↑</a>
+
+<script>
+  const toggle = document.querySelector('.toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+  const pagetop = document.querySelector('.pagetop');
+  addEventListener('scroll', () => pagetop.classList.toggle('show', scrollY > 600), {passive:true});
+</script>
+</body>
+</html>
